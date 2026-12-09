@@ -1,0 +1,26 @@
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { getRecipes } from "../services/recipeServices";
+
+function useRecipes() {
+
+  const {
+    data:recipes =[],
+    isLoading,
+    error
+  } = useQuery({
+    queryKey: ["recipes"],
+    queryFn: getRecipes
+  });
+
+  
+  return {
+    recipes,
+    loading: isLoading,
+    error: error
+    ?
+    error.response?.data?.message || "unable to load recipes" : ""
+  };
+}
+
+export default useRecipes;
