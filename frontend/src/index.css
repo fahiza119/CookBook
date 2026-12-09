@@ -1972,3 +1972,139 @@ button:disabled {
   color: var(--heading-color);
   cursor: pointer;
 }
+
+
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
+
+.admin-dashboard {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+.admin-dashboard h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 2.4rem;
+    color: var(--heading-color);
+    margin-bottom: 30px;
+}
+
+.admin-dashboard > p {
+    display: inline-block;
+    background: var(--surface-color);
+    padding: 22px 30px;
+    margin: 0 18px 35px 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    color: var(--muted-color);
+    font-weight: 600;
+}
+
+.admin-dashboard section {
+    background: var(--surface-color);
+    padding: 28px;
+    margin-bottom: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-dashboard section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    color: var(--heading-color);
+    margin-bottom: 22px;
+}
+
+/* TABLE */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-dashboard th {
+    background: var(--secondary-color);
+    color: var(--heading-color);
+    font-weight: 600;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.admin-dashboard td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.admin-dashboard tbody tr:hover {
+    background: var(--background-color);
+}
+
+.admin-dashboard tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* BUTTONS */
+
+.admin-dashboard button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-dashboard button:hover {
+    background: var(--primary-hover);
+}
+
+.admin-dashboard section button {
+    background: #a63f32;
+}
+
+.admin-dashboard section button:hover {
+    background: #842f25;
+}
+
+/* REFRESH BUTTON */
+
+.admin-dashboard > button {
+    margin-top: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .admin-dashboard {
+        padding: 18px;
+        margin: 20px auto;
+    }
+
+    .admin-dashboard h1 {
+        font-size: 1.9rem;
+    }
+
+    .admin-dashboard section {
+        padding: 18px;
+    }
+
+    .admin-dashboard td,
+    .admin-dashboard th {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}
