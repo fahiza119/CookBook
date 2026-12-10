@@ -12,21 +12,21 @@ const adminRoutes = require("./routes/adminRoutes");
 const app = express();
 
 
-// const allowedOrigins = [
-//     "http://localhost:5173",
-//     "http://localhost:5174",
-//     "https://cook-book-fahiza.vercel.app",
-//     process.env.CLIENT_URL
-// ].filter(Boolean);
-
-// app.use(cors({
-//     origin: allowedOrigins,
-//     credentials: true
-// }));
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://cook-book-fahiza.vercel.app",
+    process.env.CLIENT_URL
+].filter(Boolean);
 
 app.use(cors({
-  origin: "*", 
+    origin: allowedOrigins,
+    credentials: true
 }));
+
+// app.use(cors({
+//   origin: "*", 
+// }));
 
 
 app.use(express.json());
@@ -43,12 +43,12 @@ app.get("/", (req, res) => {
   res.send("CookBook API Running");
 });
 
-app.get("/api/auth/me", authMiddleware, (req, res) => {
-  res.json({
-    message: "Authenticated successfully",
-    user: req.user
-  });
-});
+// app.get("/api/auth/me", authMiddleware, (req, res) => {
+//   res.json({
+//     message: "Authenticated successfully",
+//     user: req.user
+//   });
+// });
 
 const PORT = process.env.PORT || 5000;
 
