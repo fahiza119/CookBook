@@ -11,9 +11,11 @@ const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
+
 const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
+    "https://cook-book-fahiza.vercel.app",
     process.env.CLIENT_URL
 ].filter(Boolean);
 
@@ -21,6 +23,7 @@ app.use(cors({
     origin: allowedOrigins,
     credentials: true
 }));
+
 
 app.use(express.json());
 
