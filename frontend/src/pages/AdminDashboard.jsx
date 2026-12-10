@@ -6,7 +6,6 @@ import {
   deleteAdminRecipe
 } from "../services/adminService";
 
-import "./AdminDashboard.css";
 
 function AdminDashboard() {
   const [users, setUsers] = useState([]);
