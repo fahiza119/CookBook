@@ -52,13 +52,17 @@ export function AuthProvider({ children }) {
 
       } catch (error) {
 
-        setUser(null);
-        setToken(null);
+  console.error("Authentication check failed:", error);
 
-        localStorage.removeItem("user");
-        localStorage.removeItem("token");
+  if (error.response?.status === 401) {
+    setUser(null);
+    setToken(null);
 
-      } finally {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+  }
+
+} finally {
 
         setAuthLoading(false);
 
