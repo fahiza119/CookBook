@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios";
+import { registerUser } from "../services/authServices";
 
 function Register() {
   const navigate = useNavigate();
@@ -11,26 +11,23 @@ function Register() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setError("");
+ async function handleSubmit(e) {
+  e.preventDefault();
+  setError("");
 
-    try {
-      await axios.post(
-        "http://localhost:3000/api/auth/register",
-        { name, email, password }
-      );
+  try {
+    await registerUser({ name, email, password });
 
-      alert("Registration successful!");
+    alert("Registration successful!");
 
-      navigate("/login");
+    navigate("/login");
 
-    } catch (error) {
-      setError(
-        error.response?.data?.message || "Registration failed"
-      );
-    }
+  } catch (error) {
+    setError(
+      error.response?.data?.message || "Registration failed"
+    );
   }
+}
 
   return (
     <main className="auth-page">

@@ -1,8 +1,8 @@
 
 import { useNavigate, Link } from "react-router-dom";
 import { useState } from "react";
-import axios from "axios";
 import { useAuth } from "../context/AuthContext";
+import { loginUser } from "../services/authServices";
 
 function Login() {
   const navigate = useNavigate();
@@ -13,31 +13,29 @@ function Login() {
   const [error, setError] = useState("");
 
   async function handleSubmit(e) {
-    e.preventDefault();
-    setError("");
+  e.preventDefault();
+  setError("");
 
-    try {
-      const response = await axios.post(
-        "http://localhost:3000/api/auth/login",
-        { email, password }
-      );
+  try {
+    const response = await loginUser({ email, password });
 
-      const user = response.data.user;
-      const token = response.data.token;
+    const user = response.user;
+    const token = response.token;
 
-      login(user, token);
+    login(user, token);
 
-      if (user.role === "admin") {
-        navigate("/admin");
-      } else {
-        navigate("/dashboard");
-      }
-    } catch (error) {
-      setError(
-        error.response?.data?.message || "Login Failed"
-      );
+    if (user.role === "admin") {
+      navigate("/admin");
+    } else {
+      navigate("/dashboard");
     }
+
+  } catch (error) {
+    setError(
+      error.response?.data?.message || "Login Failed"
+    );
   }
+}
 
   return (
     <main className="auth-page">
