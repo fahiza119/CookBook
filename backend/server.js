@@ -15,7 +15,7 @@ const app = express();
 const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
-    "https://cook-book-fahiza.vercel.app",
+    "https://cook-book-murex-pi.vercel.app",
     process.env.CLIENT_URL
 ].filter(Boolean);
 
